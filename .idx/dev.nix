@@ -2,14 +2,19 @@
   # Which nixpkgs channel to use.
   channel = "stable-24.05"; # or "unstable"
   # Use https://search.nixos.org/package find packages
-  packages = [packagepackage
+  packages = [
     pkgs.numbat
     pkgs.beautiful4soup
     pkgs.nodejs_20
     pkgs.vips
     pkgs.postgresql
     pkgs.imagemagick
-    env = {};
+  ];
+  env = {
+    LC_ALL = "de_DE.UTF-8";
+    LANG = "de_DE.UTF-8";
+    GOOGLE_APPLICATION_CREDENTIALS = "/path/to/your/service-account-key.json";
+  };
   # Add and configure services
   services.postgresql = {
     enable = true;
@@ -21,7 +26,7 @@
   idx = {
     # Search for the extensions you want on https://open-vsx.org/ and use "publisher.id"
     extensions = [
-      "dbaeumer.vscode-eslint"emini,
+      "dbaeumer.vscode-eslint",
       "cweijan.vscode-postgresql-client2"
     ];
     # Enable previews
@@ -50,4 +55,5 @@
       };
     };
   };
+  nixpkgs.config.glibcLocales = [ "de_DE.UTF-8" "en_US.UTF-8" ];
 }

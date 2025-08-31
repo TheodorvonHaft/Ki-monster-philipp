@@ -11,8 +11,7 @@ const port = process.env.PORT || 3000;
 
 app.use(express.json());
 
-// --- Firebase Admin SDK Initialization (Temporarily Disabled for Offline Dev) ---
-/*
+// --- Firebase Admin SDK Initialization (Enabled with serviceAccountKey.json) ---
 try {
   const serviceAccount = require('./serviceAccountKey.json');
   admin.initializeApp({
@@ -21,7 +20,6 @@ try {
 } catch (error) {
   console.error("Could not initialize Firebase Admin SDK. Did you replace the placeholder in serviceAccountKey.json?");
 }
-*/
 // -------------------------------------------------------------------------
 
 // Set up the database for scaling logs
@@ -114,4 +112,23 @@ app.post('/chat', async (req, res) => {
 
 app.listen(port, () => {
   console.log(`Server with scaling, messaging, and MOCKED chat listening at http://localhost:${port}`);
+});
+
+
+
+
+const fileInputEl = document.querySelector('[data-upload-image]');
+const uploadedImageEl = document.querySelector('[data-uploaded-image]');
+const firebaseStorageBucket = 'your-storage-bucket-url';
+
+
+fileInputEl.addEventListener('change', () => {
+  const file = fileInputEl.files[0];
+  const storageRef = firebase.storage().ref(`${Date.now()}_${file.name}`);
+
+  storageRef.put(file).then(() => {
+    storageRef.getDownloadURL().then((url) => {
+      uploadedImageEl.src = url;
+    });
+  });
 });
