@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Text Editor</title>
+</head>
+<body>
+  <h1>My Text Editor</h1>
+  <textarea id="editor" rows="20" cols="80"></textarea>
+  <br>
+  <button onclick="saveFile()">Save File</button>
+
+  <script>
+    function saveFile() {
+      const text = document.getElementById('editor').value;
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'edited-text.txt';
+      a.click();
+    }
+  </script>
+</body>
+</html>

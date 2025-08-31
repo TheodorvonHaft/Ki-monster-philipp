@@ -1,0 +1,42 @@
+[debug] [2025-08-31T03:00:48.567Z] ----------------------------------------------------------------------
+[debug] [2025-08-31T03:00:48.571Z] Command:       /nix/store/ws50yvm6vzlzf7jzz6n7xh4szddrack1-nodejs-20.19.1/bin/node /nix/store/mb7dm7av34020nn56xbny0fl17nwiddp-firebase-tools-14.14.0/lib/node_modules/firebase-tools/lib/bin/firebase.js init hosting
+[debug] [2025-08-31T03:00:48.572Z] CLI Version:   14.14.0
+[debug] [2025-08-31T03:00:48.573Z] Platform:      linux
+[debug] [2025-08-31T03:00:48.573Z] Node Version:  v20.19.1
+[debug] [2025-08-31T03:00:48.573Z] Time:          Sun Aug 31 2025 03:00:48 GMT+0000 (Coordinated Universal Time)
+[debug] [2025-08-31T03:00:48.574Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-08-31T03:00:48.582Z] No OAuth tokens found
+[debug] [2025-08-31T03:00:48.583Z] No OAuth tokens found
+[error] Failed to fetch Firebase Project from current Studio Workspace: Unable to refresh auth: not yet authenticated.
+[debug] [2025-08-31T03:00:48.591Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-08-31T03:00:54.282Z] Running auto auth
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  /home/user/ki
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] but for now we'll just set up a default project.
+[info] 
+[debug] [2025-08-31T03:01:55.442Z] No OAuth tokens found
+[debug] [2025-08-31T03:01:55.446Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=100
+[debug] [2025-08-31T03:01:55.924Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 200
+[debug] [2025-08-31T03:01:55.924Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
+[info] i  Using project autoscraper-vd6mj (AutoScraper) 
+[info] 
+=== Hosting Setup
+[debug] [2025-08-31T03:01:57.511Z] No OAuth tokens found
+[debug] [2025-08-31T03:01:57.511Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/autoscraper-vd6mj [none]
+[debug] [2025-08-31T03:01:57.732Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/autoscraper-vd6mj 200
+[debug] [2025-08-31T03:01:57.733Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/autoscraper-vd6mj {"projectId":"autoscraper-vd6mj","projectNumber":"656883969520","displayName":"AutoScraper","name":"projects/autoscraper-vd6mj","resources":{"hostingSite":"autoscraper-vd6mj"},"state":"ACTIVE","etag":"1_eab6651e-aac7-45af-95ae-55d291fe0bcf"}
