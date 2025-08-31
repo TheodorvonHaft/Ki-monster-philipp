@@ -34,41 +34,84 @@ const MAX_WIDTH = 4000;
 const MAX_HEIGHT = 4000;
 const SUPPORTED_FORMATS = ['jpeg', 'png', 'webp'];
 
-app.post('/scale', upload.single('image'), (req, res) => {
-  if (!req.file) {
-    return res.status(400).send('No image uploaded.');
-  }
-  const imagePath = req.file.path;
-  const width = parseInt(req.query.width) || 1024;
-  const height = parseInt(req.query.height) || 1024;
-  const format = req.query.format || 'png';
+// --- Helper function to verify Firebase Auth token ---
+const verifyToken = async (req, res, next) => {
+    const idToken = req.header('Authorization')?.split('Bearer ')[1];
 
-  if (width > MAX_WIDTH || height > MAX_HEIGHT) {
-    return res.status(400).send(`Image dimensions cannot exceed ${MAX_WIDTH}x${MAX_HEIGHT}.`);
-  }
+    if (!idToken) {
+        return res.status(401).send({ error: 'Unauthorized: No token provided' });
+    }
 
-  if (!SUPPORTED_FORMATS.includes(format)) {
-    return res.status(400).send(`Unsupported format. Supported formats are: ${SUPPORTED_FORMATS.join(', ')}.`);
-  }
+    try {
+        const decodedToken = await admin.auth().verifyIdToken(idToken);
+        req.user = decodedToken;
+        next();
+    } catch (error) {
+        console.error('Error verifying token:', error);
+        return res.status(401).send({ error: 'Unauthorized: Invalid token' });
+    }
+};
 
-  const scaledImagePath = `scaled-${req.file.filename}.${format}`;
+// --- Image scaling endpoint (protected by token verification) ---
+app.post('/scale', verifyToken, upload.single('image'), async (req, res) => {
+    if (!req.file) {
+        return res.status(400).send('No image uploaded.');
+    }
 
-  const timestamp = new Date().toISOString();
-  db.run("INSERT INTO scaling_log (width, height, format, timestamp) VALUES (?, ?, ?, ?)", [width, height, format, timestamp]);
+    const imagePath = req.file.path;
+    const width = parseInt(req.query.width) || 1024;
+    const height = parseInt(req.query.height) || 1024;
+    const format = req.query.format || 'png';
 
-  sharp(imagePath)
-    .resize(width, height)
-    .toFormat(format)
-    .toFile(scaledImagePath, (err, info) => {
-      if (err) {
-        console.error(err);
-        return res.status(500).send('Error scaling image.');
-      }
-      res.sendFile(scaledImagePath, { root: __dirname }, () => {
+    if (width > MAX_WIDTH || height > MAX_HEIGHT) {
+        return res.status(400).send(`Image dimensions cannot exceed ${MAX_WIDTH}x${MAX_HEIGHT}.`);
+    }
+
+    if (!SUPPORTED_FORMATS.includes(format)) {
+        return res.status(400).send(`Unsupported format. Supported formats are: ${SUPPORTED_FORMATS.join(', ')}.`);
+    }
+
+    const scaledImagePath = `scaled-${req.file.filename}.${format}`;
+
+    try {
+        await sharp(imagePath)
+            .resize(width, height)
+            .toFormat(format)
+            .toFile(scaledImagePath);
+
+        // Upload to Firebase Storage
+        const bucket = admin.storage().bucket();
+        await bucket.upload(scaledImagePath, {
+            destination: `images/${req.user.uid}/${scaledImagePath}` // Store by user ID
+        });
+
+        // Get the public URL
+        const [url] = await bucket.file(`images/${req.user.uid}/${scaledImagePath}`).getSignedUrl({
+            action: 'read',
+            expires: '03-09-2491' // Arbitrary future date
+        });
+
+        // Save image details to Firestore (optional)
+        const timestamp = new Date().toISOString();
+        await admin.firestore().collection('images').add({
+            userId: req.user.uid,
+            imageUrl: url,
+            width: width,
+            height: height,
+            format: format,
+            timestamp: timestamp
+        });
+
+        res.send({ imageUrl: url });
+
+        // Clean up temporary files
         fs.unlinkSync(imagePath);
         fs.unlinkSync(scaledImagePath);
-      });
-    });
+
+    } catch (error) {
+        console.error('Error scaling or uploading image:', error);
+        return res.status(500).send('Error scaling or uploading image.');
+    }
 });
 
 app.get('/log', (req, res) => {
@@ -131,4 +174,12 @@ fileInputEl.addEventListener('change', () => {
       uploadedImageEl.src = url;
     });
   });
+});
+
+admin.firestore().collection("users").doc("Philippseidel134@googlemail.com").set({
+    roles: {
+        alovelace: true,
+        ghopper: true,
+        eclarke: true
+    }
 });

@@ -40,3 +40,15 @@ You're about to initialize a Firebase project in this directory:
 [debug] [2025-08-31T03:01:57.511Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/autoscraper-vd6mj [none]
 [debug] [2025-08-31T03:01:57.732Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/autoscraper-vd6mj 200
 [debug] [2025-08-31T03:01:57.733Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/autoscraper-vd6mj {"projectId":"autoscraper-vd6mj","projectNumber":"656883969520","displayName":"AutoScraper","name":"projects/autoscraper-vd6mj","resources":{"hostingSite":"autoscraper-vd6mj"},"state":"ACTIVE","etag":"1_eab6651e-aac7-45af-95ae-55d291fe0bcf"}
+[debug] [2025-08-31T04:20:00.344Z] ----------------------------------------------------------------------
+[debug] [2025-08-31T04:20:00.347Z] Command:       /nix/store/ixbb20farqh1f4fqbmsn6b1ixn8mc8ij-nodejs-20.18.1/bin/node /home/user/.global_modules/bin/firebase login
+[debug] [2025-08-31T04:20:00.348Z] CLI Version:   14.15.1
+[debug] [2025-08-31T04:20:00.348Z] Platform:      linux
+[debug] [2025-08-31T04:20:00.349Z] Node Version:  v20.18.1
+[debug] [2025-08-31T04:20:00.349Z] Time:          Sun Aug 31 2025 04:20:00 GMT+0000 (Coordinated Universal Time)
+[debug] [2025-08-31T04:20:00.349Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-08-31T04:20:00.356Z] No OAuth tokens found
+[debug] [2025-08-31T04:20:00.356Z] No OAuth tokens found
+[error] Failed to fetch Firebase Project from current Studio Workspace: Unable to refresh auth: not yet authenticated.
+[info] i  The Firebase CLI’s MCP server feature can optionally make use of Gemini in Firebase. Learn more about Gemini in Firebase and how it uses your data: https://firebase.google.com/docs/gemini-in-firebase#how-gemini-in-firebase-uses-your-data 
